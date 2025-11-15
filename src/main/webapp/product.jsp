@@ -1,4 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <!--nhung noi dung header.jsp-->
 <jsp:include page="shared/header.jsp" />
@@ -17,74 +19,42 @@
         <div class="col-sm-2">
             <jsp:include page="shared/category.jsp" />             
         </div>
-        <div class="col-sm-10">          
-            <div class="row">                 
-                <div class="col-sm-12">
-                    <h4 class="alert alert-primary">Tiêu đề - Thống kê</h4>
-                    <div class="row">   
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="card mb-2">
-                                <div class="card-header">
-                                    Product name
-                                </div>
-                                <div class="card-body">
-                                    <img class="card-img" src="assets/images/products/shoes.jpg" alt="Card image cap">                         
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row">
-                                        <div class="col">
-                                            <p class="btn btn-danger btn-block">1,990,000 đ</p>
-                                        </div>
-                                        <div class="col">
-                                            <a href="#" class="btn btn-success btn-block">Add to cart</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>              
+        <div class="col-sm-10">  
+            <h4 class="alert alert-primary">Thể loại giày 
+            <%--<c:if test="${pageContext.request.contextPath}/san-pham?maloai=${theloai.maloai!=null}">--%>
+                <%--<c: var="theloai" items="${dstheloai}">--%>
+                   
+        <%--</c:forEach>--%>
+            <%--</c:if>--%>
+            </h4>
+            <div class="row">  
+                <c:forEach var= "sp" items="${dssanphams}">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card mb-2">
+                        <div class="card-header">
+                            ${sp.tensp}
                         </div>
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="card mb-2">
-                                <div class="card-header">
-                                    Product name
-                                </div>
-                                <div class="card-body">
-                                    <img class="card-img" src="assets/images/products/shoes.jpg" alt="Card image cap">                         
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row">
-                                        <div class="col">
-                                            <p class="btn btn-danger btn-block">1,990,000 đ</p>
-                                        </div>
-                                        <div class="col">
-                                            <a href="#" class="btn btn-success btn-block">Add to cart</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>              
+                        <div class="card-body">
+                            <img class="card-img" src="assets/images/products/${sp.hinh}" alt="Card image cap">                         
                         </div>
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <div class="card mb-2">
-                                <div class="card-header">
-                                    Product name
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col">
+                                    <p class="btn btn-danger btn-block"><fmt:formatNumber 
+                                                pattern="#,##0 '₫'"
+                                                value="${sp.dongia != null ? sp.dongia : 0}" /></p>
                                 </div>
-                                <div class="card-body">
-                                    <img class="card-img" src="assets/images/products/shoes.jpg" alt="Card image cap">                         
+                                <div class="col">
+                                    <a href="#" class="btn btn-success btn-block">Add to cart</a>
                                 </div>
-                                <div class="card-footer">
-                                    <div class="row">
-                                        <div class="col">
-                                            <p class="btn btn-danger btn-block">1,990,000 đ</p>
-                                        </div>
-                                        <div class="col">
-                                            <a href="#" class="btn btn-success btn-block">Add to cart</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>              
+                            </div>
                         </div>
-
-                    </div>                       
+                    </div>              
                 </div>
+                    </c:forEach> 
+                <c:if test="${empty dsSachs}">
+                            <h3 class="text-center text-muted">Không có sản phẩm nào</h3>
+                        </c:if>
             </div>              
         </div>
 
